@@ -12,11 +12,12 @@ This repo renders one tile per JSON file in `links/`. See `README.md` for the sc
 1. **Gather fields** from the user's request:
    - `title` — display name
    - `href` — destination URL
-   - `description` — short description, matching the site's existing tone (e.g. "An app I made, available on the App Store", "A game I made, available on Steam")
+   - `description` — short description, matching the site's existing tone . For products keep it to a few words, since it sits under small artwork that is already headed "Games and apps I made" (e.g. "Word game for iOS", "Roguelite coaster builder on Steam")
    - `icon` — a Font Awesome 6.5.2 class (this repo pins that version — confirm via the FA `<link>` tag in `index.html` if unsure). Prefer a brand icon (`fab fa-*`) for known platforms (App Store → no dedicated FA brand icon, use a fitting solid icon; Steam → `fab fa-steam`; GitHub → `fab fa-github`; etc.), otherwise pick a sensible `fa-solid fa-*` icon.
-   - `image` — leave `""` unless the user supplies one
+   - `image` — for a `product`, its artwork, saved to `images/apps/<slug>.jpg`. App Store: `artworkUrl512` from `https://itunes.apple.com/lookup?id=<id>`, with the size in the URL changed to `256x256bb.jpg`. Steam: `header_image` from `https://store.steampowered.com/api/appdetails?appids=<id>`. Leave `""` for every other kind
+   - `wide` — `true` only for a product whose art is a banner (Steam headers); otherwise omit
    - `active` — `true` unless told otherwise
-   - `kind` — what the link *is*. Drives the JSON-LD structured data; the tile renders the same either way. Pick one:
+   - `kind` — what the link *is*. Drives the JSON-LD structured data, and puts `product` links on the "Games and apps I made" shelf instead of the card grid. Pick one:
      - `profile` — a social/professional profile belonging to Earl himself (LinkedIn, GitHub, Bluesky…). Goes into `Person.sameAs`.
      - `product` — an app or game Earl made (App Store, Steam…). Becomes its own `SoftwareApplication`.
      - `contact` — a way to reach him (`mailto:`, scheduling links).
@@ -58,7 +59,7 @@ This repo renders one tile per JSON file in `links/`. See `README.md` for the sc
 6. **Commit and push**:
    - Run `git status` first to see what's actually changed/untracked.
    - If the local branch is behind `origin/main`, `git pull` (fast-forward) before committing.
-   - Stage the new link file, `links/index.json`, and `index.html` — don't sweep up unrelated changes.
+   - Stage the new link file, its artwork if any, `links/index.json`, and `index.html` — don't sweep up unrelated changes.
    - Commit message style: `Add <Title> link` (short, imperative — check `git log` for the pattern).
    - Push to `origin main`.
 
@@ -67,5 +68,5 @@ This repo renders one tile per JSON file in `links/`. See `README.md` for the sc
 ## Notes
 
 - Never reorder or edit *other* link files — only add the new one and regenerate the manifest.
-- If you change the card markup, update it in **both** places: the `#links-template` in `index.html` and `renderCard()` in `generate_links_manifest.js`. If they drift, `scripts.js` sees a signature mismatch and re-renders the grid on every page load.
+- If you change the card markup, update it in **both** places: the `#links-template` in `index.html` and `renderCard()` / `renderMade()` in `generate_links_manifest.js`. If they drift, `scripts.js` sees a signature mismatch and re-renders the grid on every page load.
 - If an icon choice is ambiguous, pick the closest sensible Font Awesome 6 class and just say what you chose — don't block on asking.

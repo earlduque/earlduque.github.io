@@ -181,6 +181,34 @@ function initCardEffects() {
 }
 
 // ============================================
+// Stats Breakdown
+// ============================================
+// Each headline number opens its per-platform breakdown. One shows at a time;
+// clicking the open one closes it.
+function initStatsBreakdown() {
+  const panel = document.querySelector(".stats-panel");
+  if (!panel) return;
+  const buttons = [...document.querySelectorAll(".stat[aria-controls]")];
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const opening = button.getAttribute("aria-expanded") !== "true";
+      buttons.forEach((b) =>
+        b.setAttribute("aria-expanded", String(opening && b === button))
+      );
+      panel.classList.toggle("open", opening);
+      // When closing, leave the list in place so it collapses with the panel
+      if (!opening) return;
+      buttons.forEach((b) => {
+        const list = document.getElementById(b.getAttribute("aria-controls"));
+        list.hidden = b !== button;
+      });
+    });
+  });
+}
+initStatsBreakdown();
+
+// ============================================
 // Links
 // ============================================
 // index.html ships the link cards pre-rendered (by generate_links_manifest.js)
@@ -220,19 +248,21 @@ async function fetchLinks() {
   }
 }
 
+// Products go on the "Games and apps I made" shelf; every other link is a card.
+// Keep in sync with generate_links_manifest.js.
+const isMade = (link) => link.kind === "product";
+
 // Compare fetched links against what's already in the DOM, so the common case
-// (they match) skips the re-render and its entrance animation entirely.
+// (they match) skips the re-render entirely. Both sides are in page order.
 const linksSignature = (links) =>
-  links.map((l) => [l.href, l.title, l.description].join("\n")).join("\n\n");
+  [...links.filter((l) => !isMade(l)), ...links.filter(isMade)]
+    .map((l) => [l.href, l.title, l.description].join("\n"))
+    .join("\n\n");
 
 const prerenderedSignature = () =>
-  Array.from(document.querySelectorAll("#app .link-card"))
-    .map((card) =>
-      [
-        card.getAttribute("href"),
-        card.querySelector(".card-title").textContent.trim(),
-        card.querySelector(".card-desc").textContent.trim(),
-      ].join("\n")
+  Array.from(document.querySelectorAll("#app a[data-title]"))
+    .map((a) =>
+      [a.getAttribute("href"), a.dataset.title, a.dataset.desc].join("\n")
     )
     .join("\n\n");
 
@@ -256,7 +286,14 @@ const prerenderedSignature = () =>
   if (!links.length || linksSignature(links) === prerenderedSignature()) return;
 
   console.info("Links drifted from the pre-rendered markup — re-rendering.");
-  new Vue({ el: "#app", template: "#links-template", data: { links } });
+  new Vue({
+    el: "#app",
+    template: "#links-template",
+    data: {
+      cards: links.filter((l) => !isMade(l)),
+      made: links.filter(isMade),
+    },
+  });
   Vue.nextTick(initCardEffects);
 })();
 

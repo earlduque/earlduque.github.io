@@ -1,12 +1,12 @@
 {
-  "order": 10,
+  "order": 11,
   "active": true,
   "kind": "product",
   "href": "https://apps.apple.com/us/app/yayfood/id6748315621",
-  "image": "",
+  "image": "images/apps/yayfood.jpg",
   "icon": "fa-solid fa-utensils",
   "title": "YayFood!",
-  "description": "An app I made, available on the App Store",
+  "description": "Food diary for iOS",
   "schema": {
     "applicationCategory": "LifestyleApplication",
     "operatingSystem": "iOS"

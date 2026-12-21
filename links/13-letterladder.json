@@ -3,10 +3,10 @@
   "active": true,
   "kind": "product",
   "href": "https://apps.apple.com/us/app/letterladder-word-climb/id6789980818",
-  "image": "",
+  "image": "images/apps/letterladder.jpg",
   "icon": "fa-solid fa-spell-check",
   "title": "LetterLadder",
-  "description": "My iOS word game, available on the App Store",
+  "description": "Word game for iOS",
   "schema": {
     "applicationCategory": "GameApplication",
     "operatingSystem": "iOS"

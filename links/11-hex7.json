@@ -3,10 +3,10 @@
   "active": true,
   "kind": "product",
   "href": "https://apps.apple.com/us/app/hex7/id6789032539",
-  "image": "",
+  "image": "images/apps/hex7.jpg",
   "icon": "fa-solid fa-gamepad",
   "title": "Hex7",
-  "description": "My iOS hex chaining game, available on the App Store",
+  "description": "Hex puzzle for iOS",
   "schema": {
     "applicationCategory": "GameApplication",
     "operatingSystem": "iOS"

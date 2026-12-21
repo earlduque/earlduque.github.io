@@ -1,11 +1,11 @@
 ---
 name: manual-refresh-stats
-description: Refresh earlduque.com's social stats without Buzzlytics — reads lifetime views, likes and followers straight from Instagram, TikTok, Facebook and YouTube Studio in Chrome (user must be logged in), rewrites overall-stats.md, updates the stats banner in index.html, commits, and pushes. Use when Buzzlytics is paywalled/unavailable, or when the user asks for a manual/native-dashboard stats refresh.
+description: Refresh earlduque.com's social stats without Buzzlytics — reads lifetime views, likes and followers straight from Instagram, TikTok, Facebook and YouTube Studio in Chrome (user must be logged in), rewrites overall-stats.md, regenerates the stats banner and its per-platform breakdowns in index.html, commits, and pushes. Use when Buzzlytics is paywalled/unavailable, or when the user asks for a manual/native-dashboard stats refresh.
 ---
 
 # Refreshing social stats from the native dashboards
 
-Same deliverable as `/refresh-stats` (`overall-stats.md` + the `stats-banner` in `index.html`), different source. Buzzlytics locked its All Time filter behind a paid plan on 2026-09-21; this route reads each platform directly. The site shows four numbers — **views, likes, followers, watch hours** — but watch hours can't be refreshed from the native dashboards (see below), so views, likes and followers (plus video count and top video) are the priority. The other table rows (comments, engagement rate, watch time, median/average, sponsored value, Buzz Rank) are not available lifetime from the native dashboards; leave them at their last Buzzlytics values and keep the `†` marker on those rows. (Watch time is already stored factor-adjusted. See `/refresh-stats` step 1 for the per-platform calibration factors. Never write Buzzlytics' raw watch time.)
+Same deliverable as `/refresh-stats` (`overall-stats.md` + the stats and per-platform breakdowns in `index.html`, built by `node generate_stats.js`), different source. Buzzlytics locked its All Time filter behind a paid plan on 2026-09-21; this route reads each platform directly. The site shows four numbers — **views, likes, followers, watch hours** — but watch hours can't be refreshed from the native dashboards (see below), so views, likes and followers (plus video count and top video) are the priority. The other table rows (comments, engagement rate, watch time, median/average, sponsored value, Buzz Rank) are not available lifetime from the native dashboards; leave them at their last Buzzlytics values and keep the `†` marker on those rows. (Watch time is already stored factor-adjusted. See `/refresh-stats` step 1 for the per-platform calibration factors. Never write Buzzlytics' raw watch time.)
 
 Everything below was verified working on 2026-09-21 and updated 2026-10-03. The user must already be signed in to each platform in Chrome.
 
@@ -133,10 +133,10 @@ Same rules as `/refresh-stats` step 2–3, plus:
 - Caption: today's date, say the numbers came from the native dashboards and are lifetime on every platform (Facebook included). Keep the `†` marker and its explanation for rows that weren't refreshed.
 - Followers total = Instagram + TikTok + Facebook + LinkedIn, summed from exact counts where available.
 - Keep a short **Notes on sources** section: FB likes derived, IG/TT tile rounding, and anything that changed definition (e.g. a 90-day → lifetime move) so a jump isn't misread as growth.
-- Banner: views/likes one decimal in M, followers to the nearest K.
+- Homepage: run `node generate_stats.js`. Never edit the stats block in `index.html` by hand.
 
 ## 7. Verify, commit, push
 
-As in `/refresh-stats` step 4: re-add each summed row by hand, check the banner against the Total column, `git status`, stage only `overall-stats.md` and `index.html`, commit `Refresh social stats through YYYY-MM-DD` with old → new totals in the body, push. Close the tab when done.
+As in `/refresh-stats` step 4: re-add each summed row by hand, check the numbers the script printed against the table, `git status`, stage only `overall-stats.md` and `index.html`, commit `Refresh social stats through YYYY-MM-DD` with old → new totals in the body, push. Close the tab when done.
 
 Stop and ask if: a platform shows a login page, a scrape count is far off the profile's post count, or any total drops noticeably.

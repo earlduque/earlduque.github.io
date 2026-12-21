@@ -46,39 +46,72 @@ const esc = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-// Mirrors the #links-template markup in index.html — keep the two in sync.
-const renderCard = (link, index) => `        <a
-          href="${esc(link.href)}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="link-card${index === 0 ? ' featured' : ''}"
-          style="--i:${index}"
-        >
-          <div class="card-border"></div>
-          <div class="card-spotlight"></div>
-          <div class="card-inner">
-            <div class="card-icon">
-              <i class="${esc(link.icon)}"></i>
+// Products go on the "Games and apps I made" shelf; every other link is a card.
+// Keep in sync with isMade() in scripts.js.
+const isMade = (link) => link.kind === 'product';
+
+// These mirror the #links-template markup in index.html. Keep the two in sync.
+const renderCard = (link, index) => `          <a
+            href="${esc(link.href)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-title="${esc(link.title)}"
+            data-desc="${esc(link.description)}"
+            class="link-card${index === 0 ? ' featured' : ''}"
+            style="--i:${index}"
+          >
+            <div class="card-border"></div>
+            <div class="card-spotlight"></div>
+            <div class="card-inner">
+              <div class="card-icon">
+                <i class="${esc(link.icon)}"></i>
+              </div>
+              <div class="card-text">
+                <span class="card-title">${esc(link.title)}</span>
+                <span class="card-desc">${esc(link.description)}</span>
+              </div>
+              <svg
+                class="card-arrow"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
             </div>
-            <div class="card-text">
-              <span class="card-title">${esc(link.title)}</span>
-              <span class="card-desc">${esc(link.description)}</span>
-            </div>
-            <svg
-              class="card-arrow"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M7 17L17 7M17 7H7M17 7V17" />
-            </svg>
-          </div>
-        </a>`;
+          </a>`;
+
+const renderMade = (link) => `          <a
+            href="${esc(link.href)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-title="${esc(link.title)}"
+            data-desc="${esc(link.description)}"
+            class="made-link${link.wide ? ' wide' : ''}"
+          >
+            <span class="made-art">
+              ${
+                link.image
+                  ? `<img src="${esc(link.image)}" alt="" />`
+                  : `<i class="${esc(link.icon)}" aria-hidden="true"></i>`
+              }
+            </span>
+            <span class="made-title">${esc(link.title)}</span>
+            <span class="made-desc">${esc(link.description)}</span>
+          </a>`;
+
+const renderLinks = (all) => `        <div class="links-grid">
+${all.filter((l) => !isMade(l)).map(renderCard).join('\n')}
+        </div>
+        <h2 class="section-title">Games and apps I made</h2>
+        <div class="made-shelf">
+${all.filter(isMade).map(renderMade).join('\n')}
+        </div>`;
 
 // Replace everything between two marker comments, keeping `indent` before the
 // closing marker so index.html stays tidy.
@@ -146,7 +179,7 @@ const activeLinks = links.filter((l) => l.active);
 
 let html = fs.readFileSync(indexPath, 'utf8');
 
-const cards = activeLinks.map(renderCard).join('\n');
+const cards = renderLinks(activeLinks);
 html = replaceBetween(html, START, END, cards, '        ');
 
 const jsonLd = JSON.stringify(buildJsonLd(activeLinks), null, 2)

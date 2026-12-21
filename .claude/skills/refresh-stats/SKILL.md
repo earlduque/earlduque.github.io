@@ -1,11 +1,11 @@
 ---
 name: refresh-stats
-description: Refresh earlduque.com's social stats end-to-end — pulls fresh numbers from Buzzlytics (tiktokviewcount.com) in Chrome, rewrites the table and takeaways in overall-stats.md, updates the combined stats banner in index.html, commits, and pushes. Use whenever the user wants to update/refresh stats, follower counts, views, or the stats banner.
+description: Refresh earlduque.com's social stats end-to-end — pulls fresh numbers from Buzzlytics (tiktokviewcount.com) in Chrome, rewrites the table and takeaways in overall-stats.md, regenerates the stats banner and its per-platform breakdowns in index.html, commits, and pushes. Use whenever the user wants to update/refresh stats, follower counts, views, or the stats banner.
 ---
 
 # Refreshing social stats
 
-`overall-stats.md` holds one column per platform plus a **Total / Combined** column. The stats banner in `index.html` (the `stats-banner` section, marked `Source numbers: overall-stats.md`) shows four of those totals: views, likes, followers and watch hours. Both files change together.
+`overall-stats.md` holds one column per platform plus a **Total / Combined** column. The homepage shows four of those totals (views, likes, followers and watch hours), and clicking one opens its breakdown by platform. `generate_stats.js` builds both from the table, so `index.html` is never edited by hand. Both files change together.
 
 ## 1. Collect the numbers (Claude in Chrome)
 
@@ -47,13 +47,19 @@ Don't count on the user's already-open tabs. The tools only see tabs inside Clau
   - Engagement, median, average, sponsored value, Buzz Rank, top video: `—`.
 - Rewrite **Key Takeaways** with the new numbers, keeping the three bullets: Instagram's share of views, TikTok's engagement, and the cross-platform top-video note. Check whether the top video on each platform has changed. Don't leave old numbers in the prose.
 
-## 3. Update the `index.html` banner
+## 3. Regenerate the `index.html` stats
 
-Copy from the Total column. Views, likes and watch hours get one decimal in millions (`62.3M`, `2.9M`, `1.0M`; watch hours come from the factor-adjusted total, e.g. `~1,006.1K hrs` → `1.0M`); followers round to the nearest thousand (`87K`).
+```sh
+node generate_stats.js
+```
+
+This rewrites everything between `<!-- stats:start -->` and `<!-- stats:end -->`: the four totals and every platform's number and bar. It rounds for you (`154.8M`, `151K`). Don't hand-edit that block.
+
+It reads the table by name, so keep the row labels (`Total Views`, `Total Likes`, `Followers…`, `Watch Time`) and the platform names at the start of each column heading. A cell with no number (`—`, `(shared account)`) is left out of that breakdown. If a row's platforms don't add up to its Total cell, the script stops without writing: fix the table, not the script.
 
 ## 4. Verify, commit, push
 
-- Add up each summed row again by hand and check it against the Total column. Check the banner against the Total column.
+- Add up each summed row again by hand and check it against the Total column. Check the numbers the script printed against the table.
 - Run `git status` / `git diff`. If the branch is behind `origin/main`, `git pull` (fast-forward) first.
 - Stage **only** `overall-stats.md` and `index.html`.
 - Commit message: `Refresh social stats through YYYY-MM-DD`. In the body, list old → new combined totals (views, likes, followers, watch hours) and name the platform that drove the growth.

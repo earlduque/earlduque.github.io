@@ -103,28 +103,29 @@
     "order": 10,
     "active": true,
     "kind": "product",
-    "href": "https://apps.apple.com/us/app/yayfood/id6748315621",
-    "image": "",
-    "icon": "fa-solid fa-utensils",
-    "title": "YayFood!",
-    "description": "An app I made, available on the App Store",
+    "href": "https://store.steampowered.com/app/4542630/Roller_Coaster_Looper",
+    "image": "images/apps/roller-coaster-looper.jpg",
+    "icon": "fab fa-steam",
+    "title": "Roller Coaster Looper",
+    "description": "Roguelite coaster builder on Steam",
+    "wide": true,
     "schema": {
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "iOS"
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Windows, macOS"
     }
   },
   {
     "order": 11,
     "active": true,
     "kind": "product",
-    "href": "https://store.steampowered.com/app/4542630/Roller_Coaster_Looper",
-    "image": "",
-    "icon": "fab fa-steam",
-    "title": "Roller Coaster Looper",
-    "description": "A game I made, available on Steam",
+    "href": "https://apps.apple.com/us/app/yayfood/id6748315621",
+    "image": "images/apps/yayfood.jpg",
+    "icon": "fa-solid fa-utensils",
+    "title": "YayFood!",
+    "description": "Food diary for iOS",
     "schema": {
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Windows, macOS"
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "iOS"
     }
   },
   {
@@ -132,10 +133,10 @@
     "active": true,
     "kind": "product",
     "href": "https://apps.apple.com/us/app/hex7/id6789032539",
-    "image": "",
+    "image": "images/apps/hex7.jpg",
     "icon": "fa-solid fa-gamepad",
     "title": "Hex7",
-    "description": "My iOS hex chaining game, available on the App Store",
+    "description": "Hex puzzle for iOS",
     "schema": {
       "applicationCategory": "GameApplication",
       "operatingSystem": "iOS"
@@ -146,10 +147,10 @@
     "active": true,
     "kind": "product",
     "href": "https://apps.apple.com/us/app/letterladder-word-climb/id6789980818",
-    "image": "",
+    "image": "images/apps/letterladder.jpg",
     "icon": "fa-solid fa-spell-check",
     "title": "LetterLadder",
-    "description": "My iOS word game, available on the App Store",
+    "description": "Word game for iOS",
     "schema": {
       "applicationCategory": "GameApplication",
       "operatingSystem": "iOS"

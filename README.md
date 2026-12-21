@@ -34,7 +34,8 @@ Links are managed as individual JSON files in the `links/` folder. Each file rep
 | `active` | Set `false` to hide without deleting |
 | `kind` | What the link *is*, for structured data (see below) |
 | `href` | Destination URL |
-| `image` | Card image (kept for backwards compatibility) |
+| `image` | Products only: artwork on the "Games and apps I made" shelf, e.g. `images/apps/hex7.jpg`. Falls back to `icon` if empty. Unused on other links |
+| `wide` | Products only, optional: `true` gives banner-shaped art a double-width tile |
 | `icon` | Font Awesome class (e.g. `fab fa-github`) |
 | `title` | Display title |
 | `description` | Short description |
@@ -42,7 +43,7 @@ Links are managed as individual JSON files in the `links/` folder. Each file rep
 
 ### `kind`
 
-Only affects the JSON-LD in `<head>`; every link renders as a tile regardless.
+Decides where a link renders and what goes in the JSON-LD in `<head>`. `product` links go on the "Games and apps I made" shelf; everything else is a card in the grid.
 
 | `kind` | Structured data |
 |--------|-----------------|
@@ -90,6 +91,16 @@ Writes two files:
 - `index.html` — the pre-rendered cards (between `<!-- links:start/end -->`) and the JSON-LD structured data (between `<!-- jsonld:start/end -->`)
 
 The generated markup mirrors the `#links-template` in `index.html`; if you change one, change the other, or the runtime comparison will see a mismatch and re-render on every load.
+
+## Stats
+
+The four headline numbers, and the per-platform breakdown each one opens, are generated from the table in `overall-stats.md`:
+
+```sh
+node generate_stats.js
+```
+
+This rewrites `index.html` between `<!-- stats:start/end -->`. It stops without writing if a row's platforms don't add up to its total.
 
 ## Kits Page
 
