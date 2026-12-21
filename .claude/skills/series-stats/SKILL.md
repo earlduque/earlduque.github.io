@@ -5,7 +5,7 @@ description: Look up the total views, likes and comments for The Accidental IT G
 
 # Accidental IT Guy series stats
 
-This reports in chat only. It doesn't change `overall-stats.md` or the banner (that's `/refresh-stats`), and it doesn't commit. If you're running `/refresh-stats` in the same session, collect the series numbers from the same CSV exports instead of opening each profile twice.
+This reports in chat and adds a snapshot to `snapshots.md` (next to this file). It doesn't change `overall-stats.md` or the banner (that's `/refresh-stats`), and it doesn't commit. If you're running `/refresh-stats` in the same session, collect the series numbers from the same CSV exports instead of opening each profile twice.
 
 ## 1. Get the episode links
 
@@ -15,7 +15,7 @@ The links come from Fairbairn's upload log (`C:\Storage\GitHub\Fairbairn\upload-
 python .claude/skills/series-stats/series_links.py
 ```
 
-It prints every series row: episodes `01`–`18`, plus `lore` for the *Accidental IT Guy Lore Dump*, which has no script. It also prints `ids`, a map from episode to video ID for each platform: TikTok video ID, Instagram reel shortcode, Facebook reel ID and YouTube Shorts ID. A platform the episode hasn't been uploaded to is left out. As of 2026-11-26, all 19 videos are on TikTok, Instagram and Facebook, and YouTube has episodes 01–08. Pull the repo first (`git -C C:\Storage\GitHub\Fairbairn pull`) if it might be behind.
+It prints every series row: episodes `01`–`18`, plus `lore` for the *Accidental IT Guy Lore Dump*, which has no script. It also prints `ids`, a map from episode to video ID for each platform: TikTok video ID, Instagram reel shortcode, Facebook reel ID and YouTube Shorts ID. A platform the episode hasn't been uploaded to is left out. As of 2026-12-14, all 19 videos (plus the `00` finale) are on TikTok, Instagram and Facebook, and YouTube has episodes 01–15 (15 not logged yet). Pull the repo first (`git -C C:\Storage\GitHub\Fairbairn pull`) if it might be behind.
 
 ## 2. Pull the per-video CSVs from Buzzlytics (Claude in Chrome)
 
@@ -51,19 +51,12 @@ Give the user, in chat:
 1. **Series total** across the four platforms: views, likes and comments, with and without the Lore Dump. Prefix views with `~` because Facebook rounds each video to the nearest 1K.
 2. **Per platform**: episode count and views, likes and comments. On YouTube, say how many of the 18 episodes are up.
 3. **Per episode**: a table with episode number, short caption, views on TikTok, Instagram, Facebook and YouTube (`—` if not uploaded), and the episode total, sorted by episode number. Name the top three episodes.
-4. If there's a previous snapshot in the conversation or in the user's notes, the change since then.
+4. **Change since the last run**: compare against the newest entry in `snapshots.md` (date at the top), not the oldest. Give the date you're comparing to.
+
+Keep the `00` finale post ("18 episodes, 3 arcs…", posted 2026-11-27) out of the totals and report it on its own line, so the totals stay comparable between snapshots.
 
 State the Buzzlytics snapshot time ("Public … data as of …" on each profile).
 
-## Reference: 2026-11-26 snapshot
+## 4. Save the snapshot
 
-For comparison next time: **~8,274,441 views**, 543,263 likes, 4,284 comments across 19 videos (Lore Dump 169,184 of those views).
-
-| Platform | Videos | Views | Likes | Comments |
-| --- | --- | --- | --- | --- |
-| YouTube Shorts | 8 | 3,296,866 | 179,498 | 1,728 |
-| TikTok | 19 | 1,962,436 | 225,584 | 1,162 |
-| Instagram | 19 | 1,699,139 | 108,237 | 732 |
-| Facebook | 19 | ~1,316,000 | 29,944 | 662 |
-
-Top episodes: 01 *Greg's Last Day* 1,765,404 · 02 *My Signature Says IT (Interim)* 1,010,670 · 03 *Room B Has Been Booked Since 2019* 862,192.
+Add this run to the top of `snapshots.md`, newest first, in the same format as the entries there: the date, the Buzzlytics data-as-of time, the totals line, the per-platform table and the per-episode table. Don't edit older entries. Next time, compare against this entry.
